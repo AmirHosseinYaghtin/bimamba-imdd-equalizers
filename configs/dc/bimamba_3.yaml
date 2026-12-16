@@ -1,0 +1,4 @@
+# M-3: the lane + 1 neighbour each side, shared
+name: dc_bimamba_3
+base: bimamba_1.yaml
+io: {mode: neighbors, radius: 1}

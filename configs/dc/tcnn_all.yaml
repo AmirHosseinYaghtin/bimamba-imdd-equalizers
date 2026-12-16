@@ -1,0 +1,5 @@
+# T-all: every lane, placed by its offset (radius 3 covers all 4 lanes), shared
+name: dc_tcnn_all
+base: tcnn_1.yaml
+io: {mode: neighbors, radius: 3}
+train: {lr: 1.0e-3, weight_decay: 0.0}

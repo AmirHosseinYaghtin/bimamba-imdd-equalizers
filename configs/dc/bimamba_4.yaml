@@ -1,0 +1,5 @@
+# M-4: 4 lanes in / 4 out, one unshared network
+name: dc_bimamba_4
+base: bimamba_1.yaml
+io: {mode: joint}
+train: {batch: 2}

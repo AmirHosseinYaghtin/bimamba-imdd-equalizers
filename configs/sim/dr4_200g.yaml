@@ -1,0 +1,5 @@
+# Variant: 800G-DR4-2 class, 4 parallel fibres at 1311 nm (no mux/demux, so no optical
+# crosstalk; electrical crosstalk still applies), 2 km.
+base: fr4_200g
+lanes: {wavelengths_nm: [1311.0, 1311.0, 1311.0, 1311.0], layout: parallel}
+fibre: {group_delay: false}

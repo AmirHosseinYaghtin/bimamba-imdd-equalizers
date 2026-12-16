@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# trained models are in the GitHub release, not in the repository
+*.pt
+wheels/

@@ -1,0 +1,8 @@
+# M-1: BiMamba, one lane in / one out, shared by the 4 lanes (Phase 2 model settings)
+name: dc_bimamba_1
+base: base.yaml
+io: {mode: single}
+model: {name: bimamba, d_model: 64, n_layers: 5, d_state: 16, d_conv: 4, expand: 2,
+        bidirectional: true, selective: true, fusion: sum, use_kernel: true}
+eval: {infer: windowed}
+train: {lr: 4.0e-3, weight_decay: 0.0}      # Phase 2 tuned value; re-tune on the new data

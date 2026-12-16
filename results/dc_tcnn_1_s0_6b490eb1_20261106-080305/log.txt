@@ -1,0 +1,9 @@
+config dc_tcnn_1 seed 0 device cuda
+simulator {'preset': 'fr4_200g', 'set': {}}  lanes 4  baud 113.4 GBd  guard 64  delays [57, 3, -16, -1]
+io single (in 1, out 1)  items/crop 4  crops/step 2  ROP train [-11, -3] dBm  val [-8, -6, -4] dBm
+params 324,993  real mults/symbol 639,488  receptive field 3067
+step 250/500 | train MSE 4.1484e-01 | val MSE 1.0479e-01 | val BER 7.168e-03 | lr 4.0e-03 | 9s (simulator 2s)
+step 500/500 | train MSE 1.4243e-01 | val MSE 4.9656e-02 | val BER 6.448e-03 | lr 4.0e-03 | 17s (simulator 3s)
+best val BER 6.448e-03 at step 500; training time 17s
+test ROP  -6.0 dBm | BER 2.334e-03 (747 errors / 320,000 bits) | per lane 4.7e-03 1.3e-03 2.4e-03 1.0e-03
+sensitivity (dBm, average ROP per lane): {'KP4+inner 4.85e-3': -6.0, 'KP4 2.4e-4': None}

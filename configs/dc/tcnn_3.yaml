@@ -1,0 +1,5 @@
+# T-3: the lane + 1 neighbour each side (zeros beyond the edge lanes), shared
+name: dc_tcnn_3
+base: tcnn_1.yaml
+io: {mode: neighbors, radius: 1}
+train: {lr: 1.0e-3, weight_decay: 0.0}

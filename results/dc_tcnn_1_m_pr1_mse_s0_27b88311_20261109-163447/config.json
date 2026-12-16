@@ -1,0 +1,86 @@
+{
+ "data": {
+  "source": "sim",
+  "sim": {
+   "preset": "fr4_200g",
+   "set": {
+    "modulator": {
+     "kind": "eml",
+     "er_db": 5,
+     "chirp": 1
+    },
+    "tx": {
+     "level_predistort": true
+    }
+   }
+  },
+  "rop_train": [
+   -10,
+   -1
+  ],
+  "rop_val": [
+   -7,
+   -5,
+   -3
+  ],
+  "val_crops": 4
+ },
+ "io": {
+  "mode": "single",
+  "radius": 1
+ },
+ "crop": {
+  "len": 4096,
+  "margin": 767
+ },
+ "train": {
+  "batch": 8,
+  "max_steps": 40000,
+  "lr": 0.004,
+  "weight_decay": 0.0,
+  "eval_every": 250,
+  "sched_patience": 8,
+  "early_stop_patience": 20,
+  "grad_clip": 1.0,
+  "tf32": false,
+  "target": "pr1",
+  "sched_metric": "mse"
+ },
+ "eval": {
+  "infer": "full",
+  "rops": [
+   -12,
+   -11,
+   -10,
+   -9,
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2
+  ],
+  "symbols": 40000,
+  "noise_seeds": 1
+ },
+ "name": "dc_tcnn_1_m_pr1_mse",
+ "model": {
+  "name": "tcnn",
+  "channels": 16,
+  "num_blocks": 1,
+  "kernel_size": 3,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ]
+ }
+}

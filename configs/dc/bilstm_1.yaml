@@ -1,0 +1,8 @@
+# L-1: bidirectional LSTM, one lane in / one out (recurrent baseline, 2026-11-12):
+# 2 layers x 110 hidden per direction, about 391k real mults/symbol (cf. M-1 402k, T-1 639k)
+name: dc_bilstm_1
+base: base.yaml
+io: {mode: single}
+model: {name: bilstm, hidden: 110, n_layers: 2}
+eval: {infer: windowed}
+train: {lr: 4.0e-3, weight_decay: 0.0}      # same optimiser settings as T-1 and M-1

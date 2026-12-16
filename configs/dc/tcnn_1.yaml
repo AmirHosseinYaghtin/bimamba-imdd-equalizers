@@ -1,0 +1,7 @@
+# T-1: Phase 1 TCNN, one lane in / one out, shared by the 4 lanes
+name: dc_tcnn_1
+base: base.yaml
+io: {mode: single}
+model: {name: tcnn, channels: 64, num_blocks: 3, kernel_size: 3, dilations: [1, 2, 4, 8, 16, 32, 64, 128, 256]}
+eval: {infer: full}
+train: {lr: 4.0e-3, weight_decay: 0.0}      # Phase 2 tuned value; re-tune on the new data

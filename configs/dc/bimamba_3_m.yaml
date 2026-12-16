@@ -1,0 +1,5 @@
+# BiMamba-m with the lane + 1 neighbour each side as input (3 lanes in, 1 out), shared by the lanes;
+# everything else as bimamba_1_m (joint-processing study, Section VI-E)
+name: dc_bimamba_3_m
+base: bimamba_1_m.yaml
+io: {mode: neighbors, radius: 1}

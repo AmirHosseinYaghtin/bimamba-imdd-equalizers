@@ -1,0 +1,79 @@
+{
+ "data": {
+  "source": "sim",
+  "sim": {
+   "preset": "fr4_400g",
+   "set": {}
+  },
+  "rop_train": [
+   -9,
+   3
+  ],
+  "rop_val": [
+   -5,
+   -3,
+   -1
+  ],
+  "val_crops": 16
+ },
+ "io": {
+  "mode": "single",
+  "radius": 1
+ },
+ "crop": {
+  "len": 4096,
+  "margin": 767
+ },
+ "train": {
+  "batch": 8,
+  "max_steps": 40000,
+  "lr": 0.004,
+  "weight_decay": 0.0,
+  "eval_every": 250,
+  "sched_patience": 8,
+  "early_stop_patience": 20,
+  "grad_clip": 1.0,
+  "tf32": false,
+  "sched_metric": "mse",
+  "early_stop_metric": "mse",
+  "target": "pr1"
+ },
+ "eval": {
+  "infer": "full",
+  "rops": [
+   -9,
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "symbols": 71000,
+  "noise_seeds": 10
+ },
+ "name": "dc_tcnn_1_l_400g_pr1_final",
+ "model": {
+  "name": "tcnn",
+  "channels": 24,
+  "num_blocks": 2,
+  "kernel_size": 3,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ]
+ }
+}

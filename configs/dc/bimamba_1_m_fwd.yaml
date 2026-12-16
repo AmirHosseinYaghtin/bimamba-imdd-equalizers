@@ -1,0 +1,5 @@
+# Ablation of BiMamba-m: forward (causal) scan only, no backward mixer; everything else as
+# bimamba_1_m. Tests how much the backward direction (future symbols) contributes.
+name: dc_bimamba_1_m_fwd
+base: bimamba_1_m.yaml
+model: {bidirectional: false}

@@ -1,0 +1,56 @@
+config dc_bimamba_1_xs_pr1_mse seed 0 device cuda
+simulator {'preset': 'fr4_200g', 'set': {'modulator': {'kind': 'eml', 'er_db': 5, 'chirp': 1}, 'tx': {'level_predistort': True}}}  lanes 4  baud 113.4 GBd  guard 64  delays [57, 3, -16, -1]
+io single (in 1, out 1)  items/crop 4  crops/step 2  ROP train [-10, -1] dBm  val [-7, -5, -3] dBm
+BiMamba scan: mamba-ssm CUDA kernel
+params 561  real mults/symbol 788  receptive field None
+target pr1 (network + 1-tap MLSE, 4-state Viterbi)  lr schedule on val mse
+step 250/40000 | train MSE 1.0153e+00 | val MSE 1.3388e-01 | val BER 7.904e-03 | lr 4.0e-03 | alpha [0.186] | 7s (simulator 2s)
+step 500/40000 | train MSE 1.4395e-01 | val MSE 1.0071e-01 | val BER 3.566e-03 | lr 4.0e-03 | alpha [0.263] | 14s (simulator 4s)
+step 750/40000 | train MSE 1.2802e-01 | val MSE 8.7128e-02 | val BER 2.879e-03 | lr 4.0e-03 | alpha [0.313] | 21s (simulator 6s)
+step 1000/40000 | train MSE 1.1435e-01 | val MSE 7.9992e-02 | val BER 2.191e-03 | lr 4.0e-03 | alpha [0.33] | 28s (simulator 9s)
+step 1250/40000 | train MSE 1.1293e-01 | val MSE 7.6562e-02 | val BER 2.070e-03 | lr 4.0e-03 | alpha [0.334] | 35s (simulator 11s)
+step 1500/40000 | train MSE 1.1052e-01 | val MSE 7.7693e-02 | val BER 2.110e-03 | lr 4.0e-03 | alpha [0.345] | 43s (simulator 13s)
+step 1750/40000 | train MSE 1.0660e-01 | val MSE 7.3605e-02 | val BER 1.903e-03 | lr 4.0e-03 | alpha [0.35] | 50s (simulator 15s)
+step 2000/40000 | train MSE 1.0660e-01 | val MSE 7.3243e-02 | val BER 1.769e-03 | lr 4.0e-03 | alpha [0.354] | 57s (simulator 17s)
+step 2250/40000 | train MSE 1.0101e-01 | val MSE 7.0949e-02 | val BER 1.740e-03 | lr 4.0e-03 | alpha [0.356] | 64s (simulator 19s)
+step 2500/40000 | train MSE 1.0697e-01 | val MSE 7.0285e-02 | val BER 1.817e-03 | lr 4.0e-03 | alpha [0.365] | 71s (simulator 21s)
+step 2750/40000 | train MSE 1.0157e-01 | val MSE 6.9791e-02 | val BER 1.838e-03 | lr 4.0e-03 | alpha [0.367] | 78s (simulator 24s)
+step 3000/40000 | train MSE 1.0201e-01 | val MSE 6.8968e-02 | val BER 1.651e-03 | lr 4.0e-03 | alpha [0.37] | 85s (simulator 26s)
+step 3250/40000 | train MSE 1.0229e-01 | val MSE 6.7794e-02 | val BER 1.716e-03 | lr 4.0e-03 | alpha [0.365] | 92s (simulator 28s)
+step 3500/40000 | train MSE 1.0161e-01 | val MSE 6.6670e-02 | val BER 1.736e-03 | lr 4.0e-03 | alpha [0.371] | 99s (simulator 30s)
+step 3750/40000 | train MSE 9.9531e-02 | val MSE 6.5761e-02 | val BER 1.781e-03 | lr 4.0e-03 | alpha [0.363] | 106s (simulator 32s)
+step 4000/40000 | train MSE 9.7494e-02 | val MSE 6.4972e-02 | val BER 1.793e-03 | lr 4.0e-03 | alpha [0.359] | 113s (simulator 34s)
+step 4250/40000 | train MSE 9.7537e-02 | val MSE 6.4505e-02 | val BER 1.866e-03 | lr 4.0e-03 | alpha [0.353] | 120s (simulator 36s)
+step 4500/40000 | train MSE 1.0155e-01 | val MSE 6.4216e-02 | val BER 1.895e-03 | lr 4.0e-03 | alpha [0.358] | 127s (simulator 39s)
+step 4750/40000 | train MSE 9.4171e-02 | val MSE 6.2994e-02 | val BER 1.923e-03 | lr 4.0e-03 | alpha [0.342] | 134s (simulator 41s)
+step 5000/40000 | train MSE 9.7514e-02 | val MSE 6.2788e-02 | val BER 1.968e-03 | lr 4.0e-03 | alpha [0.338] | 141s (simulator 43s)
+step 5250/40000 | train MSE 9.4591e-02 | val MSE 6.2820e-02 | val BER 2.102e-03 | lr 4.0e-03 | alpha [0.338] | 148s (simulator 45s)
+step 5500/40000 | train MSE 9.2516e-02 | val MSE 6.1688e-02 | val BER 2.139e-03 | lr 4.0e-03 | alpha [0.326] | 155s (simulator 47s)
+step 5750/40000 | train MSE 9.3286e-02 | val MSE 6.0157e-02 | val BER 2.179e-03 | lr 4.0e-03 | alpha [0.326] | 162s (simulator 49s)
+step 6000/40000 | train MSE 9.4980e-02 | val MSE 5.9331e-02 | val BER 2.297e-03 | lr 4.0e-03 | alpha [0.329] | 169s (simulator 51s)
+step 6250/40000 | train MSE 8.7467e-02 | val MSE 6.0483e-02 | val BER 2.472e-03 | lr 4.0e-03 | alpha [0.316] | 176s (simulator 53s)
+step 6500/40000 | train MSE 8.9029e-02 | val MSE 5.7959e-02 | val BER 2.334e-03 | lr 4.0e-03 | alpha [0.318] | 183s (simulator 56s)
+step 6750/40000 | train MSE 9.0029e-02 | val MSE 5.7574e-02 | val BER 2.204e-03 | lr 4.0e-03 | alpha [0.318] | 190s (simulator 58s)
+step 7000/40000 | train MSE 9.2121e-02 | val MSE 5.7160e-02 | val BER 2.383e-03 | lr 4.0e-03 | alpha [0.319] | 197s (simulator 60s)
+step 7250/40000 | train MSE 8.7678e-02 | val MSE 5.7209e-02 | val BER 2.204e-03 | lr 4.0e-03 | alpha [0.323] | 204s (simulator 62s)
+step 7500/40000 | train MSE 9.0502e-02 | val MSE 5.7300e-02 | val BER 2.614e-03 | lr 4.0e-03 | alpha [0.318] | 211s (simulator 64s)
+step 7750/40000 | train MSE 9.0751e-02 | val MSE 5.6395e-02 | val BER 2.322e-03 | lr 4.0e-03 | alpha [0.315] | 218s (simulator 66s)
+step 8000/40000 | train MSE 8.9101e-02 | val MSE 5.5399e-02 | val BER 2.403e-03 | lr 4.0e-03 | alpha [0.314] | 226s (simulator 68s)
+best val BER 1.651e-03 at step 3000; training time 226s
+MLSE target alpha [0.3698]
+test ROP -12.0 dBm | BER 1.318e-01 (42166 errors / 320,000 bits) | per lane 1.7e-01 1.4e-01 1.2e-01 1.0e-01
+test ROP -11.0 dBm | BER 9.154e-02 (29294 errors / 320,000 bits) | per lane 1.3e-01 9.5e-02 7.6e-02 6.1e-02
+test ROP -10.0 dBm | BER 5.544e-02 (17741 errors / 320,000 bits) | per lane 9.0e-02 5.7e-02 4.1e-02 3.3e-02
+test ROP  -9.0 dBm | BER 2.871e-02 (9186 errors / 320,000 bits) | per lane 5.3e-02 2.8e-02 2.0e-02 1.3e-02
+test ROP  -8.0 dBm | BER 1.244e-02 (3982 errors / 320,000 bits) | per lane 2.8e-02 1.1e-02 7.1e-03 4.0e-03
+test ROP  -7.0 dBm | BER 4.613e-03 (1476 errors / 320,000 bits) | per lane 1.2e-02 2.7e-03 2.2e-03 1.4e-03
+test ROP  -6.0 dBm | BER 1.509e-03 (483 errors / 320,000 bits) | per lane 4.4e-03 7.2e-04 7.0e-04 2.4e-04
+test ROP  -5.0 dBm | BER 5.188e-04 (166 errors / 320,000 bits) | per lane 1.6e-03 2.0e-04 1.7e-04 1.1e-04
+test ROP  -4.0 dBm | BER 1.031e-04 (33 errors / 320,000 bits) | per lane 3.6e-04 2.5e-05 2.5e-05 0.0e+00
+test ROP  -3.0 dBm | BER 3.438e-05 (11 errors / 320,000 bits) | per lane 1.3e-04 0.0e+00 1.3e-05 0.0e+00
+test ROP  -2.0 dBm | BER 1.250e-05 (4 errors / 320,000 bits) | per lane 1.3e-05 1.3e-05 1.3e-05 1.3e-05
+test ROP  -1.0 dBm | BER 6.250e-06 (2 errors / 320,000 bits) | per lane 2.5e-05 0.0e+00 0.0e+00 0.0e+00
+test ROP  +0.0 dBm | BER 0.000e+00 (0 errors / 320,000 bits) | per lane 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+test ROP  +1.0 dBm | BER 6.250e-06 (2 errors / 320,000 bits) | per lane 1.3e-05 0.0e+00 0.0e+00 1.3e-05
+test ROP  +2.0 dBm | BER 9.375e-06 (3 errors / 320,000 bits) | per lane 3.7e-05 0.0e+00 0.0e+00 0.0e+00
+sensitivity (dBm, average ROP per lane): {'KP4+inner 4.85e-3': -7.050590732538455, 'KP4 2.4e-4': -4.522876767308542}

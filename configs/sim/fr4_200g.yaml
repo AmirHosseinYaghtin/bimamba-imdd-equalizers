@@ -1,0 +1,6 @@
+# Main configuration (spec "Lanes, symbols and sampling"): 800G-FR4 class,
+# 4 x 200G PAM-4 at 113.4375 GBd on the CWDM4 grid, 2 km SSMF. All other values are the
+# defaults in p2eq/sim/config.py (marked there when assumed).
+lanes: {wavelengths_nm: [1271.0, 1291.0, 1311.0, 1331.0], layout: wdm}
+signal: {baud: 113.4375e9, sps: 4}
+fibre: {length_km: 2.0, lambda0_nm: 1312.0}

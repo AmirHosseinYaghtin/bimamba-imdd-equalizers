@@ -1,0 +1,9 @@
+config dc_bimamba_1_m_main_pr1_final seed 0 device cuda
+simulator {'preset': 'fr4_200g', 'set': {}}  lanes 4  baud 113.4 GBd  guard 64  delays [57, 3, -16, -1]
+io single (in 1, out 1)  items/crop 4  crops/step 2  ROP train [-11, -3] dBm  val [-8, -6, -4] dBm
+BiMamba scan: pure-PyTorch reference (slow; install mamba-ssm for real runs)
+params 10,513  real mults/symbol 14,434  receptive field None
+target pr1 (network + 1-tap MLSE, 4-state Viterbi)  lr schedule on val mse, early stopping on val mse
+step 250/40000 | train MSE 3.6410e-01 | val MSE 6.4658e-02 | val BER 6.212e-03 | lr 4.0e-03 | alpha [0.218] | 208s (simulator 1s)
+step 500/40000 | train MSE 1.2232e-01 | val MSE 4.0792e-02 | val BER 4.891e-03 | lr 4.0e-03 | alpha [0.196] | 413s (simulator 2s)
+step 750/40000 | train MSE 1.2044e-01 | val MSE 3.8834e-02 | val BER 4.656e-03 | lr 4.0e-03 | alpha [0.218] | 616s (simulator 4s)

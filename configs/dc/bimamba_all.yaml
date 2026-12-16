@@ -1,0 +1,4 @@
+# M-all: every lane by its offset (radius 3), shared
+name: dc_bimamba_all
+base: bimamba_1.yaml
+io: {mode: neighbors, radius: 3}

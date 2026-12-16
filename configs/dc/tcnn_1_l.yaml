@@ -1,0 +1,5 @@
+# T-1-L: small single-lane TCNN for the complexity curve (~38,208 real mults/symbol,
+# receptive field ~126 symbols); everything else as T-1
+name: dc_tcnn_1_l
+base: tcnn_1.yaml
+model: {name: tcnn, channels: 24, num_blocks: 2, kernel_size: 3, dilations: [1, 2, 4, 8, 16, 32]}

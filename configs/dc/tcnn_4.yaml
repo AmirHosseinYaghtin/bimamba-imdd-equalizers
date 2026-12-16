@@ -1,0 +1,5 @@
+# T-4: 4 lanes in / 4 out, one unshared network (the Phase 2 X-6 idea for 4 lanes)
+name: dc_tcnn_4
+base: tcnn_1.yaml
+io: {mode: joint}
+train: {batch: 2, lr: 2.0e-3, weight_decay: 1.0e-4}

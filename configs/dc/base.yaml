@@ -1,0 +1,29 @@
+# Data-centre scenario (simulator spec, 2026-11): 800G-FR4 class link, 4 lanes x 200G PAM-4.
+# Data are simulated on the fly (p2eq/sim); every config in configs/dc starts with `base: base.yaml`.
+data:
+  source: sim
+  sim: {preset: fr4_200g, set: {}}  # simulator preset (configs/sim/) + nested overrides, e.g. {xtalk: {optical_db: -20}}
+  rop_train: [-11, -3]              # dBm average received power per lane, uniform per crop and lane
+  rop_val: [-8, -6, -4]             # fixed validation crops (same for every model)
+  val_crops: 4                      # crops per validation power
+io:
+  mode: single                      # single | neighbors | joint (as Phase 2)
+  radius: 1
+crop:
+  len: 4096                         # symbols
+  margin: 767                       # loss + metrics on the centre only (Phase 1 receptive field)
+train:
+  batch: 8                          # model applications per step (shared models: crops x lanes)
+  max_steps: 25000
+  lr: 1.0e-3
+  weight_decay: 0.0
+  eval_every: 250
+  sched_patience: 8
+  early_stop_patience: 20
+  grad_clip: 1.0
+  tf32: false
+eval:
+  infer: full                       # full (TCNN) | windowed (BiMamba)
+  rops: [-12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0]
+  symbols: 40000                    # per lane per noise draw (scored; plus margins)
+  noise_seeds: 1                    # raise to 10 for final low-BER points

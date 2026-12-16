@@ -1,0 +1,6 @@
+# Ablation of BiMamba-m: non-selective (linear time-invariant, S4D-like) scan. The step size,
+# B and C are learned constants instead of functions of the input; everything else as
+# bimamba_1_m. Tests how much the input-dependent (selective) recurrence contributes.
+name: dc_bimamba_1_m_lti
+base: bimamba_1_m.yaml
+model: {selective: false}

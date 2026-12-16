@@ -1,0 +1,5 @@
+# M-1-S: small single-lane BiMamba for the complexity curve (~2k real mults/symbol);
+# everything else as M-1
+name: dc_bimamba_1_s
+base: bimamba_1.yaml
+model: {d_model: 8, n_layers: 1, d_state: 4}

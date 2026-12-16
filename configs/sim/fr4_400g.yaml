@@ -1,0 +1,7 @@
+# Stress case: 400G per lane, PAM-4 at 212.5 GBd on CWDM4, 2 km. Component bandwidths are
+# raised to the 400G-demo class (>100 GHz modulators and photodiodes); values assumed.
+base: fr4_200g
+signal: {baud: 212.5e9, sps: 4}
+tx: {dac_bw_ghz: 100.0, driver_bw_ghz: 110.0}
+modulator: {bw_ghz: 110.0}
+rx: {tia_bw_ghz: 100.0, adc_bw_ghz: 110.0, tia_noise_pa_rthz: 22.0}

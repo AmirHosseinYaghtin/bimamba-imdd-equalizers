@@ -1,0 +1,8 @@
+# Install PyTorch first, matching your machine (https://pytorch.org).
+torch>=2.1
+numpy>=1.24
+pyyaml>=6.0
+scipy>=1.10        # paper/figures/seed_stats.py
+matplotlib>=3.6    # paper/figures/make_figures.py
+# Optional, strongly recommended for BiMamba on NVIDIA GPUs (Linux):
+#   pip install mamba-ssm --no-build-isolation

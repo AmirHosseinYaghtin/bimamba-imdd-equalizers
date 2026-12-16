@@ -1,0 +1,389 @@
+{
+ "name": "dcbaseline_mimo_ffe",
+ "cfg": {
+  "data": {
+   "source": "sim",
+   "sim": {
+    "preset": "fr4_200g",
+    "set": {
+     "xtalk": {
+      "optical_db": -20
+     }
+    }
+   },
+   "rop_train": [
+    -11,
+    -3
+   ],
+   "rop_val": [
+    -8,
+    -6,
+    -4
+   ],
+   "val_crops": 4
+  },
+  "io": {
+   "mode": "single",
+   "radius": 1
+  },
+  "crop": {
+   "len": 4096,
+   "margin": 767
+  },
+  "train": {
+   "batch": 8,
+   "max_steps": 25000,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "eval_every": 250,
+   "sched_patience": 8,
+   "early_stop_patience": 20,
+   "grad_clip": 1.0,
+   "tf32": false
+  },
+  "eval": {
+   "infer": "full",
+   "rops": [
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "symbols": 40000,
+   "noise_seeds": 1
+  },
+  "name": "base"
+ },
+ "mults_per_symbol": 1416,
+ "train_symbols": 40000,
+ "test": {
+  "per_rop": {
+   "-12": {
+    "ber": 0.1514375,
+    "errors": 48460,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.1531,
+     0.153,
+     0.1492125,
+     0.1504375
+    ],
+    "errors_per_lane": [
+     12248,
+     12240,
+     11937,
+     12035
+    ],
+    "nmse_db": -7.024817804360138
+   },
+   "-11": {
+    "ber": 0.11036875,
+    "errors": 35318,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.115725,
+     0.109625,
+     0.1077375,
+     0.1083875
+    ],
+    "errors_per_lane": [
+     9258,
+     8770,
+     8619,
+     8671
+    ],
+    "nmse_db": -8.477908893777933
+   },
+   "-10": {
+    "ber": 0.071421875,
+    "errors": 22855,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.0733625,
+     0.0724125,
+     0.0703,
+     0.0696125
+    ],
+    "errors_per_lane": [
+     5869,
+     5793,
+     5624,
+     5569
+    ],
+    "nmse_db": -10.052220486312509
+   },
+   "-9": {
+    "ber": 0.04089375,
+    "errors": 13086,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.0423125,
+     0.0416625,
+     0.0404,
+     0.0392
+    ],
+    "errors_per_lane": [
+     3385,
+     3333,
+     3232,
+     3136
+    ],
+    "nmse_db": -11.643224236558767
+   },
+   "-8": {
+    "ber": 0.01828125,
+    "errors": 5850,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.0210625,
+     0.01805,
+     0.017275,
+     0.0167375
+    ],
+    "errors_per_lane": [
+     1685,
+     1444,
+     1382,
+     1339
+    ],
+    "nmse_db": -13.260582478845313
+   },
+   "-7": {
+    "ber": 0.00613125,
+    "errors": 1962,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.006925,
+     0.0060875,
+     0.005875,
+     0.0056375
+    ],
+    "errors_per_lane": [
+     554,
+     487,
+     470,
+     451
+    ],
+    "nmse_db": -14.895797498208577
+   },
+   "-6": {
+    "ber": 0.001690625,
+    "errors": 541,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.002075,
+     0.001625,
+     0.0013625,
+     0.0017
+    ],
+    "errors_per_lane": [
+     166,
+     130,
+     109,
+     136
+    ],
+    "nmse_db": -16.32006591113024
+   },
+   "-5": {
+    "ber": 0.000375,
+    "errors": 120,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.000525,
+     0.0002875,
+     0.00035,
+     0.0003375
+    ],
+    "errors_per_lane": [
+     42,
+     23,
+     28,
+     27
+    ],
+    "nmse_db": -17.620014229816366
+   },
+   "-4": {
+    "ber": 4.0625e-05,
+    "errors": 13,
+    "bits": 320000,
+    "ber_per_lane": [
+     6.25e-05,
+     3.75e-05,
+     5e-05,
+     1.25e-05
+    ],
+    "errors_per_lane": [
+     5,
+     3,
+     4,
+     1
+    ],
+    "nmse_db": -18.823850829523717
+   },
+   "-3": {
+    "ber": 9.375e-06,
+    "errors": 3,
+    "bits": 320000,
+    "ber_per_lane": [
+     1.25e-05,
+     1.25e-05,
+     1.25e-05,
+     0.0
+    ],
+    "errors_per_lane": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "nmse_db": -19.8284255612648
+   },
+   "-2": {
+    "ber": 0.0,
+    "errors": 0,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors_per_lane": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "nmse_db": -20.636144911615588
+   },
+   "-1": {
+    "ber": 0.0,
+    "errors": 0,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors_per_lane": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "nmse_db": -21.29101535080638
+   },
+   "0": {
+    "ber": 0.0,
+    "errors": 0,
+    "bits": 320000,
+    "ber_per_lane": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors_per_lane": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "nmse_db": -21.75899303990751
+   }
+  },
+  "sensitivity": {
+   "KP4+inner 4.85e-3": {
+    "overall": -6.81803937464595,
+    "per_lane": [
+     -6.704475461154635,
+     -6.827929372551095,
+     -6.868804333092714,
+     -6.874490793445915
+    ]
+   },
+   "KP4 2.4e-4": {
+    "overall": -4.799199733793126,
+    "per_lane": [
+     -4.632202012074962,
+     -4.911342952932848,
+     -4.8061091200307295,
+     -4.89655841571312
+    ]
+   }
+  }
+ },
+ "simulator": {
+  "lanes": {
+   "wavelengths_nm": [
+    1271.0,
+    1291.0,
+    1311.0,
+    1331.0
+   ],
+   "layout": "wdm"
+  },
+  "signal": {
+   "baud": 113437500000.0,
+   "sps": 4,
+   "out_sps": 2,
+   "guard": 64
+  },
+  "tx": {
+   "tx_ffe": null,
+   "dac_enob": 5.5,
+   "dac_bw_ghz": 58.0,
+   "dac_order": 2,
+   "driver_bw_ghz": 63.0,
+   "driver_order": 2
+  },
+  "laser": {
+   "rin_db_hz": -145.0
+  },
+  "modulator": {
+   "kind": "mzm",
+   "swing": 0.3,
+   "er_db": 4.5,
+   "chirp": 0.0,
+   "bw_ghz": 63.0,
+   "order": 2,
+   "launch_dbm": 2.0
+  },
+  "fibre": {
+   "length_km": 2.0,
+   "alpha_db_km": 0.4,
+   "lambda0_nm": 1312.0,
+   "s0_ps_nm2_km": 0.092,
+   "group_delay": true
+  },
+  "xtalk": {
+   "optical_db": -20,
+   "optical_nn_offset_db": 10.0,
+   "tx_electrical_db": null,
+   "rx_electrical_db": null
+  },
+  "rx": {
+   "demux_il_db": 1.5,
+   "responsivity": 0.8,
+   "tia_noise_pa_rthz": 17.0,
+   "tia_bw_ghz": 58.0,
+   "tia_order": 2,
+   "tia_sat_ma": 1.5,
+   "shot_noise": true,
+   "agc_rms_fraction": 0.5,
+   "adc_bw_ghz": 63.0,
+   "adc_order": 2,
+   "adc_enob": 5.5
+  }
+ }
+}

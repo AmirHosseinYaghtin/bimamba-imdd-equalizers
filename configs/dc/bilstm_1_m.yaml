@@ -1,0 +1,4 @@
+# L-1-m: 1 layer x 40 hidden per direction, about 14k real mults/symbol (cf. BiMamba-m 14k)
+name: dc_bilstm_1_m
+base: bilstm_1.yaml
+model: {hidden: 40, n_layers: 1}

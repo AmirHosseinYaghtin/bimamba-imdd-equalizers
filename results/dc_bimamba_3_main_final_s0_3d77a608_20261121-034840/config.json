@@ -1,0 +1,73 @@
+{
+ "data": {
+  "source": "sim",
+  "sim": {
+   "preset": "fr4_200g",
+   "set": {}
+  },
+  "rop_train": [
+   -11,
+   -3
+  ],
+  "rop_val": [
+   -8,
+   -6,
+   -4
+  ],
+  "val_crops": 16
+ },
+ "io": {
+  "mode": "neighbors",
+  "radius": 1
+ },
+ "crop": {
+  "len": 4096,
+  "margin": 767
+ },
+ "train": {
+  "batch": 8,
+  "max_steps": 40000,
+  "lr": 0.004,
+  "weight_decay": 0.0,
+  "eval_every": 250,
+  "sched_patience": 8,
+  "early_stop_patience": 20,
+  "grad_clip": 1.0,
+  "tf32": false,
+  "sched_metric": "mse",
+  "early_stop_metric": "mse"
+ },
+ "eval": {
+  "infer": "windowed",
+  "rops": [
+   -12,
+   -11,
+   -10,
+   -9,
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0
+  ],
+  "symbols": 71000,
+  "noise_seeds": 10
+ },
+ "name": "dc_bimamba_3_main_final",
+ "model": {
+  "name": "bimamba",
+  "d_model": 64,
+  "n_layers": 5,
+  "d_state": 16,
+  "d_conv": 4,
+  "expand": 2,
+  "bidirectional": true,
+  "selective": true,
+  "fusion": "sum",
+  "use_kernel": true
+ }
+}
