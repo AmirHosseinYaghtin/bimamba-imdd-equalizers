@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or the trained models in your research, please cite the paper below."
+title: "bimamba-imdd-equalizers"
+repository-code: "https://github.com/AmirHosseinYaghtin/bimamba-imdd-equalizers"
+license: MIT
+authors:
+  - given-names: Amirhosein
+    family-names: Yaghtin
+  - given-names: S. Mahsa
+    family-names: Saraee
+  - given-names: Alireza
+    family-names: Gholipour
+  - given-names: Hamed
+    family-names: Malek
+preferred-citation:
+  type: article
+  title: "Bidirectional selective state-space equalizers for 800G-FR4 IM/DD links"
+  authors:
+    - given-names: Amirhosein
+      family-names: Yaghtin
+    - given-names: S. Mahsa
+      family-names: Saraee
+    - given-names: Alireza
+      family-names: Gholipour
+    - given-names: Hamed
+      family-names: Malek
+  year: 2026
+  notes: "Submitted to Scientific Reports"

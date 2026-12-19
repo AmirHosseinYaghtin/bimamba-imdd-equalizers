@@ -2,7 +2,7 @@
 
 Code, results and trained models for the paper
 
-> S. M. Saraee, A. Yaghtin, A. Gholipour and H. Malek, "Bidirectional selective state-space
+> A. Yaghtin, S. M. Saraee, A. Gholipour and H. Malek, "Bidirectional selective state-space
 > equalizers for 800G-FR4 IM/DD links" (submitted).
 
 The repository contains a simulator of an 800G-FR4 intensity-modulation/direct-detection link
@@ -125,4 +125,13 @@ MIT; see `LICENSE`.
 
 ## Citation
 
-If you use this code, please cite the paper above (full reference to be added on publication).
+If you use this code or the trained models in your research, please cite:
+
+```bibtex
+@article{yaghtin2026bimamba,
+  title   = {Bidirectional selective state-space equalizers for 800G-FR4 IM/DD links},
+  author  = {Yaghtin, Amirhosein and Saraee, S. Mahsa and Gholipour, Alireza and Malek, Hamed},
+  note    = {Submitted to Scientific Reports},
+  year    = {2026}
+}
+```
